@@ -251,12 +251,6 @@ Somente PDFs disponíveis publicamente são baixados. Respeite os termos de uso 
 
 ---
 
-## Autor
-
-**Evandro Santos** — desenvolvedor do Acervus. Instagram [@evd.silva](https://instagram.com/evd.silva)
-
-© 2026 Evandro Santos.
-
 ## Licença
 
 Copyright (c) 2026 Evandro Santos. Todos os direitos reservados. Veja as condições em [LICENSE](LICENSE).
