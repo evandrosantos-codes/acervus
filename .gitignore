@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.bak
+*.part
+.venv/
+venv/
+
+# executaveis: distribuidos pela aba Releases, nao pelo repositorio
+build/
+dist/
+
+# dados gerados pelo uso
+artigos_baixados/
+pesquisas_salvas/
+*.baixarartigos
+smoke_*/
+
+# ferramentas locais
+.agents/
+.codex/
