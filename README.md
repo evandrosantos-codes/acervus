@@ -4,11 +4,17 @@
 
 # Acervus — Busca e download de artigos em bases abertas
 
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![PySide6](https://img.shields.io/badge/Interface-PySide6-41CD52)
-![Versão 1.1.0](https://img.shields.io/badge/vers%C3%A3o-1.1.0-d5333b)
-![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)
-![Todos os direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)
+[![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![PySide6](https://img.shields.io/badge/PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
+[![Requests](https://img.shields.io/badge/Requests-2CA5E0?logo=python&logoColor=white)](https://requests.readthedocs.io)
+[![Beautiful Soup](https://img.shields.io/badge/Beautiful%20Soup-43853D?logo=python&logoColor=white)](https://www.crummy.com/software/BeautifulSoup/)
+
+[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/acervus?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/acervus/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/acervus/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/acervus/releases)
+[![Compilação](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/acervus/release.yml?label=compila%C3%A7%C3%A3o)](https://github.com/evandrosantos-codes/acervus/actions/workflows/release.yml)
+[![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/acervus?label=atualizado)](https://github.com/evandrosantos-codes/acervus/commits/main)
+[![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
+[![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#uso-responsável)
 
 Aplicação em Python que pesquisa artigos, teses e dissertações em várias bases abertas, ordena por relevância e baixa os PDFs públicos organizados por idioma. Pode ser usada por **interface gráfica (PySide6)** ou por **linha de comando**.
 
