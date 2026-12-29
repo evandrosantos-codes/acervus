@@ -1,0 +1,73 @@
+# Acervus - Desenvolvido por Evandro Santos
+name: Executáveis
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: Acervus-Windows.exe, mode: --onefile }
+          - { os: ubuntu-22.04, name: Acervus-Linux, mode: --onefile }
+          - { os: macos-15, name: Acervus-macOS-AppleSilicon.dmg, mode: --onedir }
+          - { os: macos-15-intel, name: Acervus-macOS-Intel.dmg, mode: --onedir }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bibliotecas do Qt (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libdbus-1-3
+      - run: pip install -r requirements.txt -r requirements-build.txt
+      - run: python -m unittest discover -s tests -v
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - name: Gerar o executável
+        run: python -m PyInstaller --noconfirm --clean Acervus.spec
+      - name: Testar o executável
+        env:
+          QT_QPA_PLATFORM: ${{ runner.os == 'Linux' && 'offscreen' || '' }}
+        run: |
+          case "$RUNNER_OS" in
+            Windows) ./dist/Acervus.exe --selftest ;;
+            macOS)   ./dist/Acervus.app/Contents/MacOS/Acervus --selftest ;;
+            *)       ./dist/Acervus --selftest ;;
+          esac
+      - name: Nomear o pacote
+        run: |
+          mkdir pacote
+          case "$RUNNER_OS" in
+            Windows) cp dist/Acervus.exe "pacote/${{ matrix.name }}" ;;
+            macOS)
+              mkdir dmg
+              cp -R dist/Acervus.app dmg/
+              ln -s /Applications dmg/Applications
+              hdiutil create -volname Acervus -srcfolder dmg -ov -format UDZO "pacote/${{ matrix.name }}" ;;
+            *)       cp dist/Acervus "pacote/${{ matrix.name }}" ;;
+          esac
+      - name: Publicar na página de Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(sed -n 's/^__version__ = "\([^"]*\)".*/\1/p' src/acervus/__init__.py)"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" \
+            --title "Acervus $tag" --notes "Desenvolvido por Evandro Santos. Instruções de uso no README." \
+            || gh release view "$tag" >/dev/null
+          gh release upload "$tag" "pacote/${{ matrix.name }}" --clobber
