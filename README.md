@@ -1,88 +1,89 @@
 <div align="justify">
 
-<p align="center"><img src="assets/app_icon.png" width="128" alt="Ícone do Acervus"></p>
+<p align="center"><img src="assets/app_icon.png" width="128" alt="Acervus icon"></p>
 
-# Acervus — Busca e download de artigos em bases abertas
+# Acervus — Search and download articles from open databases
 
+**English** | [Português](README.pt-BR.md)
+
+[![Academic use](https://img.shields.io/badge/use-academic-6e7781)](#responsible-use)
 [![Batch](https://img.shields.io/badge/Batch-4D4D4D)](https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands)
 [![Beautiful Soup](https://img.shields.io/badge/Beautiful%20Soup-43853D?logo=python&logoColor=white)](https://www.crummy.com/software/BeautifulSoup/)
-[![Compilação](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/acervus/release.yml?label=compila%C3%A7%C3%A3o)](https://github.com/evandrosantos-codes/acervus/actions/workflows/release.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/acervus/release.yml?label=build)](https://github.com/evandrosantos-codes/acervus/actions/workflows/release.yml)
 [![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/acervus/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/acervus/releases)
-[![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#uso-responsável)
-[![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/evandrosantos-codes/acervus?label=updated)](https://github.com/evandrosantos-codes/acervus/commits/main)
+[![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
 [![PySide6](https://img.shields.io/badge/PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
 [![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![Release](https://img.shields.io/github/v/release/evandrosantos-codes/acervus?label=release&color=d5333b)](https://github.com/evandrosantos-codes/acervus/releases/latest)
 [![Requests](https://img.shields.io/badge/Requests-2CA5E0?logo=python&logoColor=white)](https://requests.readthedocs.io)
 [![Shell](https://img.shields.io/badge/Shell-4EAA25?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
-[![Testes](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/acervus/tests.yml?label=testes)](https://github.com/evandrosantos-codes/acervus/actions/workflows/tests.yml)
-[![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/acervus?label=atualizado)](https://github.com/evandrosantos-codes/acervus/commits/main)
-[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/acervus?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/acervus/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/acervus/tests.yml?label=tests)](https://github.com/evandrosantos-codes/acervus/actions/workflows/tests.yml)
 
-Aplicação em Python que pesquisa artigos, teses e dissertações em várias bases abertas, ordena por relevância e baixa os PDFs públicos organizados por idioma. Pode ser usada por **interface gráfica (PySide6)** ou por **linha de comando**.
+A Python application that searches articles, theses and dissertations across several open databases, ranks them by relevance and downloads the public PDFs organized by language. It can be used through a **graphical interface (PySide6)** or the **command line**. The interface is in Portuguese.
 
-![Interface gráfica do Acervus](docs/tela.png)
+![Acervus graphical interface](docs/tela.png)
 
 ---
 
 ## Download
 
-Programa pronto, sem instalar Python — em [**Releases**](https://github.com/evandrosantos-codes/acervus/releases/latest):
+Ready-to-run program, no Python needed — in [**Releases**](https://github.com/evandrosantos-codes/acervus/releases/latest):
 
-| Sistema | Arquivo | Como abrir |
+| System | File | How to open |
 |---|---|---|
-| Windows 10/11 (64 bits) | [`Acervus-Windows.exe`](https://github.com/evandrosantos-codes/acervus/releases/latest/download/Acervus-Windows.exe) | Duplo clique. Se o SmartScreen avisar: **Mais informações → Executar assim mesmo** |
-| Linux (64 bits, glibc 2.35+) | [`Acervus-Linux`](https://github.com/evandrosantos-codes/acervus/releases/latest/download/Acervus-Linux) | `chmod +x Acervus-Linux && ./Acervus-Linux` |
-| macOS 15+ (Apple Silicon) | [`Acervus-macOS-AppleSilicon.dmg`](https://github.com/evandrosantos-codes/acervus/releases/latest/download/Acervus-macOS-AppleSilicon.dmg) | Abra o `.dmg` e arraste o app para Aplicativos |
-| macOS 15+ (Intel) | [`Acervus-macOS-Intel.dmg`](https://github.com/evandrosantos-codes/acervus/releases/latest/download/Acervus-macOS-Intel.dmg) | Idem |
+| Windows 10/11 (64-bit) | [`Acervus-Windows.exe`](https://github.com/evandrosantos-codes/acervus/releases/latest/download/Acervus-Windows.exe) | Double click. If SmartScreen warns: **More info → Run anyway** |
+| Linux (64-bit, glibc 2.35+) | [`Acervus-Linux`](https://github.com/evandrosantos-codes/acervus/releases/latest/download/Acervus-Linux) | `chmod +x Acervus-Linux && ./Acervus-Linux` |
+| macOS 15+ (Apple Silicon) | [`Acervus-macOS-AppleSilicon.dmg`](https://github.com/evandrosantos-codes/acervus/releases/latest/download/Acervus-macOS-AppleSilicon.dmg) | Open the `.dmg` and drag the app to Applications |
+| macOS 15+ (Intel) | [`Acervus-macOS-Intel.dmg`](https://github.com/evandrosantos-codes/acervus/releases/latest/download/Acervus-macOS-Intel.dmg) | Same |
 
-Os executáveis não têm assinatura digital, por isso o sistema pode pedir confirmação na primeira vez (no macOS: **Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim**). No Linux, se a janela não abrir, instale `libxcb-cursor0`.
-
----
-
-## Sumário
-
-- [Recursos](#recursos)
-- [Bases consultadas](#bases-consultadas)
-- [Como usar](#como-usar)
-- [Instalação pelo código-fonte](#instalação-pelo-código-fonte)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Testes e executáveis](#testes-e-executáveis)
-- [Uso responsável](#uso-responsável)
-- [Autor](#autor)
-- [Licença](#licença)
+The executables are not digitally signed, so the system may ask for confirmation the first time (on macOS: **System Settings → Privacy & Security → Open Anyway**). On Linux, if the window does not open, install `libxcb-cursor0`.
 
 ---
 
-## Recursos
+## Contents
 
-- Busca simultânea em várias bases, sem cadastro e sem chave de acesso.
-- Pontuação de relevância calculada no próprio computador.
-- Filtro por base e por idioma (português, inglês, espanhol, francês, chinês, alemão).
-- Ordenação por fonte e por ano.
-- Download em lote dos PDFs públicos, separados em pastas por idioma, com índice `indice_artigos.csv`.
-- Importação de artigos por DOI ou URL.
-- Salvar e reabrir pesquisas (arquivo `.acervus`).
-- Modo terminal para automação.
+- [Features](#features)
+- [Databases searched](#databases-searched)
+- [How to use](#how-to-use)
+- [Installing from source](#installing-from-source)
+- [Project structure](#project-structure)
+- [Tests and executables](#tests-and-executables)
+- [Responsible use](#responsible-use)
+- [License](#license)
 
-## Bases consultadas
+---
 
-Todas as consultas são feitas sem cadastro e sem chave de acesso. A lista abaixo é a que está no código do programa.
+## Features
 
-### Bases gerais
+- Simultaneous search in several databases, with no registration or access key.
+- Relevance score computed on your own computer.
+- Filter by database and language (Portuguese, English, Spanish, French, Chinese, German).
+- Sorting by source and year.
+- Batch download of public PDFs, split into folders by language, with an `indice_artigos.csv` index.
+- Import of articles by DOI or URL.
+- Save and reopen searches (`.acervus` file).
+- Terminal mode for automation.
 
-| Base | Site | Endereço consultado |
+## Databases searched
+
+All queries are made without registration or access key. The list below is the one in the program's code.
+
+### General databases
+
+| Database | Site | Address queried |
 |---|---|---|
 | arXiv | <https://arxiv.org> | `https://export.arxiv.org/api/query` |
-| Google Acadêmico | <https://scholar.google.com.br> | `https://scholar.google.com.br/scholar` |
+| Google Scholar | <https://scholar.google.com.br> | `https://scholar.google.com.br/scholar` |
 | DOAJ | <https://doaj.org> | `https://doaj.org/api/search/articles` |
 | CORE | <https://core.ac.uk> | `https://api.core.ac.uk/v3/search/works` |
-| SciELO (metadados via Crossref) | <https://scielo.org> | `https://api.crossref.org/works` |
+| SciELO (metadata via Crossref) | <https://scielo.org> | `https://api.crossref.org/works` |
 | BDTD | <https://bdtd.ibict.br> | `https://bdtd.ibict.br/vufind/Search/Results` |
 | OasisBR | <https://oasisbr.ibict.br> | `https://oasisbr.ibict.br/vufind/Search/Results` |
 
-### Bases institucionais (30)
+### Institutional databases (30)
 
-| Sigla | Nome | Site |
+| Acronym | Name | Site |
 |---|---|---|
 | BDTD/IBICT | Biblioteca Digital Brasileira de Teses e Dissertações | <https://bdtd.ibict.br/> |
 | RCAAP | Repositório Científico de Acesso Aberto de Portugal e Brasil | <https://www.rcaap.pt/> |
@@ -115,11 +116,11 @@ Todas as consultas são feitas sem cadastro e sem chave de acesso. A lista abaix
 | Domínio Público | Domínio Público - MEC | <http://www.dominiopublico.gov.br/> |
 | Portal do Professor | Portal do Professor - MEC | <http://portaldoprofessor.mec.gov.br/> |
 
-Aparecem no menu **Sobre**, mas não entram na busca automática: [Lattes/CNPq](https://lattes.cnpq.br/); [Periódicos CAPES](https://www.periodicos.capes.gov.br/).
+Listed in the **Sobre** (About) menu but not part of the automatic search: [Lattes/CNPq](https://lattes.cnpq.br/); [Periódicos CAPES](https://www.periodicos.capes.gov.br/).
 
-### Universidades brasileiras (76 repositórios)
+### Brazilian universities (76 repositories)
 
-| Sigla | Universidade | Repositório |
+| Acronym | University | Repository |
 |---|---|---|
 | USP | Universidade de São Paulo | <https://www.teses.usp.br/> |
 | UFRJ | Universidade Federal do Rio de Janeiro | <http://teses.ufrj.br/> |
@@ -198,20 +199,20 @@ Aparecem no menu **Sobre**, mas não entram na busca automática: [Lattes/CNPq](
 | PUC-Rio | Pontifícia Universidade Católica do Rio de Janeiro | <https://maxwell.vrac.puc-rio.br/> |
 | UCS | Universidade de Caxias do Sul | <https://repositorio.ucs.br/> |
 
-Algumas bases limitam ou bloqueiam acessos automatizados (em especial Google Acadêmico, BDTD e OasisBR) e outras podem mudar de endereço ou sair do ar. Quando isso acontece, a busca segue nas demais.
+Some databases limit or block automated access (especially Google Scholar, BDTD and OasisBR) and others may change address or go offline. When that happens, the search continues in the others.
 
-## Como usar
+## How to use
 
-1. Digite os termos e, se quiser, palavras-chave.
-2. Ajuste a quantidade (vazio = 1000; `ilimitado` = sem limite), os anos e os idiomas.
-3. Clique em **Pesquisar**. Use **Parar** para interromper.
-4. Revise a tabela e clique em **Baixar selecionados** ou **Baixar todos**.
+1. Type the search terms and, if you like, keywords.
+2. Set the quantity (empty = 1000; `ilimitado` = no limit), the years and the languages.
+3. Click **Pesquisar** (search). Use **Parar** (stop) to interrupt.
+4. Review the table and click **Baixar selecionados** (download selected) or **Baixar todos** (download all).
 
-Nos executáveis, os PDFs e as pesquisas salvas vão por padrão para a pasta <code>Acervus</code> no diretório do usuário. A pasta de saída pode ser alterada.
+In the executables, PDFs and saved searches go by default to the <code>Acervus</code> folder in the user directory. The output folder can be changed.
 
-## Instalação pelo código-fonte
+## Installing from source
 
-**Requisito:** Python 3.10 ou mais novo.
+**Requirement:** Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/evandrosantos-codes/acervus.git
@@ -220,30 +221,30 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Atalhos: `executar.bat` (Windows) e `sh executar.sh` (macOS/Linux).
+Shortcuts: `executar.bat` (Windows) and `sh executar.sh` (macOS/Linux).
 
-### Linha de comando
+### Command line
 
 ```bash
-python main.py --search "educação em saúde" --max-results 10
-python main.py --search "educação em saúde" --max-results 10 --download
+python main.py --search "health education" --max-results 10
+python main.py --search "health education" --max-results 10 --download
 python main.py --help
 ```
 
-## Estrutura do projeto
+## Project structure
 
 ```text
 .
-├── main.py              # Ponto de entrada (janela ou terminal)
+├── main.py              # Entry point (window or terminal)
 ├── src/acervus/
-│   ├── __init__.py      # Versão
-│   └── app.py           # Busca, download e interface
-├── tests/test_app.py    # Testes sem internet
-├── assets/              # Ícones
-└── docs/tela.png        # Captura de tela
+│   ├── __init__.py      # Version
+│   └── app.py           # Search, download and interface
+├── tests/test_app.py    # Offline tests
+├── assets/              # Icons
+└── docs/tela.png        # Screenshot
 ```
 
-## Testes e executáveis
+## Tests and executables
 
 ```bash
 python -m unittest discover -s tests -v
@@ -251,18 +252,18 @@ python -m pip install -r requirements-build.txt
 python -m PyInstaller --noconfirm --clean Acervus.spec
 ```
 
-O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions para gerar os quatro pacotes. Cada um é testado com `--selftest` antes de ser publicado. A publicação é iniciada manualmente na aba Actions; o número da versão vem de `__version__`, em `src/acervus/__init__.py`.
+`.github/workflows/release.yml` uses PyInstaller on GitHub Actions to build the four packages. Each one is tested with `--selftest` before being published. It is run manually from the Actions tab; the version number comes from `__version__` in `src/acervus/__init__.py`.
 
-## Uso responsável
+## Responsible use
 
-Somente PDFs disponíveis publicamente são baixados. Respeite os termos de uso de cada base e os direitos autorais das obras.
+Only publicly available PDFs are downloaded. Respect the terms of use of each database and the copyright of the works.
 
 ---
 
-## Licença
+## License
 
-Copyright (c) 2026 Evandro Santos. Todos os direitos reservados. Veja as condições em [LICENSE](LICENSE).
+Copyright (c) 2026 Evandro Santos. All rights reserved. See the terms in [LICENSE](LICENSE).
 
-A interface usa o [Qt for Python (PySide6)](https://doc.qt.io/qtforpython-6/), distribuído sob a LGPLv3. As bibliotecas de terceiros mantêm suas próprias licenças.
+The interface uses [Qt for Python (PySide6)](https://doc.qt.io/qtforpython-6/), distributed under the LGPLv3. Third-party libraries keep their own licenses.
 
 </div>
