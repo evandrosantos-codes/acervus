@@ -11,19 +11,19 @@ import sys
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Callable, Iterable
 from urllib.parse import parse_qs, quote, urlparse
 
 import requests
 from bs4 import BeautifulSoup
-from PySide6.QtCore import QObject, QSettings, QThread, Qt, QUrl, Signal
+from PySide6.QtCore import QObject, QSettings, Qt, QThread, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QIcon
 from PySide6.QtWidgets import (
-    QApplication,
     QAbstractItemView,
+    QApplication,
     QCheckBox,
     QDialog,
     QFileDialog,
@@ -44,14 +44,13 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QTableWidgetItem,
     QTabWidget,
-    QTextEdit,
     QTextBrowser,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
 
 from acervus import __version__
-
 
 CROSSREF_WORKS_URL = "https://api.crossref.org/works"
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
@@ -1306,7 +1305,9 @@ class SciELOClient:
         elif source_key == "bdtd":
             yield from self.iter_vufind(BDTD_SEARCH_URL, "BDTD", query, max_results, year_from, year_to, page_size=20)
         elif source_key == "oasisbr":
-            yield from self.iter_vufind(OASISBR_SEARCH_URL, "OasisBR", query, max_results, year_from, year_to, page_size=10)
+            yield from self.iter_vufind(
+                OASISBR_SEARCH_URL, "OasisBR", query, max_results, year_from, year_to, page_size=10
+            )
         elif source_key == "br_universities":
             yield from self.iter_brazilian_universities(query, max_results, year_from, year_to)
         elif source_key == "institutional_bases":
@@ -1527,7 +1528,9 @@ class SciELOClient:
                 article_url = url
             if "pdf" in content_type or ".pdf" in url.lower() or "format=pdf" in url.lower():
                 pdf_url = url
-        authors = "; ".join(normalize_space(author.get("name", "")) for author in bib.get("author", []) or [] if author.get("name"))
+        authors = "; ".join(
+            normalize_space(author.get("name", "")) for author in bib.get("author", []) or [] if author.get("name")
+        )
         title = normalize_space(bib.get("title", ""))
         abstract = strip_markup(bib.get("abstract", ""))
         journal_language = first_text(journal_data.get("language"))
@@ -1577,7 +1580,9 @@ class SciELOClient:
             time.sleep(0.15)
 
     def article_from_core_item(self, item: dict) -> Article:
-        authors = "; ".join(normalize_space(author.get("name", "")) for author in item.get("authors", []) or [] if author.get("name"))
+        authors = "; ".join(
+            normalize_space(author.get("name", "")) for author in item.get("authors", []) or [] if author.get("name")
+        )
         journals = item.get("journals", []) or []
         journal = ""
         if journals and isinstance(journals[0], dict):
@@ -1593,7 +1598,10 @@ class SciELOClient:
             doi=doi,
             year=extract_year(item.get("yearPublished", "") or item.get("publishedDate", "")),
             language=choose_language(title, abstract, article_url),
-            journal=journal or first_text([provider.get("name") for provider in item.get("dataProviders", []) or [] if isinstance(provider, dict)]),
+            journal=journal
+            or first_text(
+                [provider.get("name") for provider in item.get("dataProviders", []) or [] if isinstance(provider, dict)]
+            ),
             authors=authors,
             abstract=abstract,
             article_url=article_url,
@@ -1651,7 +1659,9 @@ class SciELOClient:
     def article_from_google_scholar_item(self, item: BeautifulSoup) -> Article:
         title_node = item.select_one(".gs_ri h3.gs_rt a")
         title_container = item.select_one(".gs_ri h3.gs_rt")
-        title = normalize_space(title_node.get_text(" ") if title_node else title_container.get_text(" ") if title_container else "")
+        title = normalize_space(
+            title_node.get_text(" ") if title_node else title_container.get_text(" ") if title_container else ""
+        )
         article_url = normalize_space(title_node.get("href", "") if title_node else "")
         pdf_node = item.select_one(".gs_ggs a")
         pdf_url = normalize_space(pdf_node.get("href", "") if pdf_node else "")
@@ -1722,9 +1732,17 @@ class SciELOClient:
     def article_from_vufind_item(self, item: BeautifulSoup, base_url: str, source_label: str) -> Article:
         title_node = item.select_one("a.title, .title a")
         title = normalize_space(title_node.get_text(" ") if title_node else "")
-        record_url = requests.compat.urljoin(base_url, title_node.get("href", "")) if title_node and title_node.get("href") else ""
+        record_url = (
+            requests.compat.urljoin(base_url, title_node.get("href", ""))
+            if title_node and title_node.get("href")
+            else ""
+        )
         fulltext_node = item.select_one("a.fulltext")
-        fulltext_url = requests.compat.urljoin(base_url, fulltext_node.get("href", "")) if fulltext_node and fulltext_node.get("href") else ""
+        fulltext_url = (
+            requests.compat.urljoin(base_url, fulltext_node.get("href", ""))
+            if fulltext_node and fulltext_node.get("href")
+            else ""
+        )
         pdf_url = fulltext_url if ".pdf" in fulltext_url.lower() else ""
         body_text = normalize_space(item.get_text(" "))
         authors = ""
@@ -2077,13 +2095,21 @@ class SciELOClient:
         item: BeautifulSoup,
         base_url: str,
     ) -> Article:
-        title_node = item if getattr(item, "name", "") == "a" else item.select_one(
-            "a[href*='/handle/'], a[href*='/items/'], a[href*='teses'], a[href*='record'], "
-            "a[href*='resource'], a[href*='aulas'], a[href*='obra'], h4 a, h3 a, h2 a, "
-            ".artifact-title a, .item-title a, a.title"
+        title_node = (
+            item
+            if getattr(item, "name", "") == "a"
+            else item.select_one(
+                "a[href*='/handle/'], a[href*='/items/'], a[href*='teses'], a[href*='record'], "
+                "a[href*='resource'], a[href*='aulas'], a[href*='obra'], h4 a, h3 a, h2 a, "
+                ".artifact-title a, .item-title a, a.title"
+            )
         )
         title = normalize_space(title_node.get_text(" ") if title_node else "")
-        article_url = requests.compat.urljoin(base_url, title_node.get("href", "")) if title_node and title_node.get("href") else ""
+        article_url = (
+            requests.compat.urljoin(base_url, title_node.get("href", ""))
+            if title_node and title_node.get("href")
+            else ""
+        )
         body_text = normalize_space(item.get_text(" "))
         pdf_url = ""
         for link in item.select("a[href]"):
@@ -2159,7 +2185,9 @@ class SciELOClient:
         soup = BeautifulSoup(response.text, "html.parser")
         article.article_url = response.url or article.article_url
         meta = self._meta_map(soup)
-        article.title = article.title if article.title and article.title != article.article_url else meta.get("citation_title", "")
+        article.title = (
+            article.title if article.title and article.title != article.article_url else meta.get("citation_title", "")
+        )
         article.journal = article.journal or meta.get("citation_journal_title", "") or meta.get("citation_source", "")
         article.doi = article.doi or meta.get("citation_doi", "")
         article.year = article.year or self._year_from_meta(meta)
@@ -2459,7 +2487,9 @@ class DownloadWorker(QObject):
     article_done = Signal(int, str)
     finished = Signal(int)
 
-    def __init__(self, articles_with_rows: list[tuple[int, Article]], output_dir: Path, delay_seconds: int, overwrite: bool):
+    def __init__(
+        self, articles_with_rows: list[tuple[int, Article]], output_dir: Path, delay_seconds: int, overwrite: bool
+    ):
         super().__init__()
         self.articles_with_rows = articles_with_rows
         self.output_dir = output_dir
@@ -2517,7 +2547,7 @@ class MainWindow(QMainWindow):
         self._build_ui()
         self._load_settings()
 
-    def closeEvent(self, event) -> None:  # noqa: N802
+    def closeEvent(self, event) -> None:
         self._save_settings()
         running = [
             (worker, thread)
@@ -2737,7 +2767,9 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout(widget)
         label = QLabel("Cole um DOI ou URL por linha. O sistema tenta completar título, idioma e PDF.")
         self.manual_input = QPlainTextEdit()
-        self.manual_input.setPlaceholderText("10.1590/...\nhttps://www.scielo.br/j/.../?lang=pt\nhttps://arxiv.org/abs/...")
+        self.manual_input.setPlaceholderText(
+            "10.1590/...\nhttps://www.scielo.br/j/.../?lang=pt\nhttps://arxiv.org/abs/..."
+        )
         self.import_button = import_button = QPushButton("Adicionar à tabela")
         import_button.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_ArrowDown))
         import_button.clicked.connect(self.start_import)
@@ -2849,12 +2881,10 @@ class MainWindow(QMainWindow):
             },
             "filters": {
                 "sources": {
-                    source_key: checkbox.isChecked()
-                    for source_key, checkbox in self.source_checkboxes.items()
+                    source_key: checkbox.isChecked() for source_key, checkbox in self.source_checkboxes.items()
                 },
                 "languages": {
-                    language_code: checkbox.isChecked()
-                    for language_code, checkbox in self.language_checkboxes.items()
+                    language_code: checkbox.isChecked() for language_code, checkbox in self.language_checkboxes.items()
                 },
             },
             "settings": {
@@ -2963,9 +2993,7 @@ class MainWindow(QMainWindow):
             checkbox.blockSignals(False)
 
         self.articles = [
-            article_from_session_dict(data)
-            for data in payload.get("articles", []) or []
-            if isinstance(data, dict)
+            article_from_session_dict(data) for data in payload.get("articles", []) or [] if isinstance(data, dict)
         ]
         self.visible_articles.clear()
         self.article_original_order.clear()
@@ -3052,9 +3080,7 @@ class MainWindow(QMainWindow):
 
     def start_download(self, checked_only: bool) -> None:
         self.downloading = [
-            article
-            for row, article in enumerate(self.visible_articles)
-            if not checked_only or self._row_checked(row)
+            article for row, article in enumerate(self.visible_articles) if not checked_only or self._row_checked(row)
         ]
         items = list(enumerate(self.downloading))
         if not items:

@@ -14,6 +14,7 @@
 [![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Requests](https://img.shields.io/badge/Requests-2CA5E0?logo=python&logoColor=white)](https://requests.readthedocs.io)
 [![Shell](https://img.shields.io/badge/Shell-4EAA25?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
+[![Testes](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/acervus/tests.yml?label=testes)](https://github.com/evandrosantos-codes/acervus/actions/workflows/tests.yml)
 [![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/acervus?label=atualizado)](https://github.com/evandrosantos-codes/acervus/commits/main)
 [![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/acervus?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/acervus/releases/latest)
 
@@ -250,7 +251,7 @@ python -m pip install -r requirements-build.txt
 python -m PyInstaller --noconfirm --clean Acervus.spec
 ```
 
-O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions para gerar os quatro pacotes. Cada um é testado com `--selftest` antes de ser publicado. A publicação acontece quando há envio para a `main`; o número da versão vem de `__version__`, em `src/acervus/__init__.py`.
+O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions para gerar os quatro pacotes. Cada um é testado com `--selftest` antes de ser publicado. A publicação é iniciada manualmente na aba Actions; o número da versão vem de `__version__`, em `src/acervus/__init__.py`.
 
 ## Uso responsável
 

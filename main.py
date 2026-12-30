@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from acervus import app  # noqa: E402
+from acervus import app
 
 
 def selftest() -> int:

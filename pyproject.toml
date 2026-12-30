@@ -1,0 +1,20 @@
+[project]
+name = "acervus"
+version = "1.1.0"
+description = "Busca e download de artigos em bases abertas"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Evandro Santos" }]
+dependencies = [
+    "PySide6==6.11.0",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B905", "E402", "E731", "E741"]  # estilo já existente no código

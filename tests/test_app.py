@@ -1,4 +1,5 @@
 """Testes offline: python -m unittest discover -s tests -v"""
+
 import os
 import sys
 import tempfile
@@ -12,7 +13,7 @@ from PySide6.QtWidgets import QApplication
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from acervus import app  # noqa: E402
+from acervus import app
 
 
 class FakeResponse:
