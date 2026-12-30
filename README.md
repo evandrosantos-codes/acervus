@@ -4,17 +4,18 @@
 
 # Acervus — Busca e download de artigos em bases abertas
 
-[![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
-[![PySide6](https://img.shields.io/badge/PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
-[![Requests](https://img.shields.io/badge/Requests-2CA5E0?logo=python&logoColor=white)](https://requests.readthedocs.io)
+[![Batch](https://img.shields.io/badge/Batch-4D4D4D)](https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands)
 [![Beautiful Soup](https://img.shields.io/badge/Beautiful%20Soup-43853D?logo=python&logoColor=white)](https://www.crummy.com/software/BeautifulSoup/)
-
-[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/acervus?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/acervus/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/acervus/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/acervus/releases)
 [![Compilação](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/acervus/release.yml?label=compila%C3%A7%C3%A3o)](https://github.com/evandrosantos-codes/acervus/actions/workflows/release.yml)
-[![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/acervus?label=atualizado)](https://github.com/evandrosantos-codes/acervus/commits/main)
-[![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/acervus/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/acervus/releases)
 [![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#uso-responsável)
+[![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
+[![PySide6](https://img.shields.io/badge/PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
+[![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![Requests](https://img.shields.io/badge/Requests-2CA5E0?logo=python&logoColor=white)](https://requests.readthedocs.io)
+[![Shell](https://img.shields.io/badge/Shell-4EAA25?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
+[![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/acervus?label=atualizado)](https://github.com/evandrosantos-codes/acervus/commits/main)
+[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/acervus?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/acervus/releases/latest)
 
 Aplicação em Python que pesquisa artigos, teses e dissertações em várias bases abertas, ordena por relevância e baixa os PDFs públicos organizados por idioma. Pode ser usada por **interface gráfica (PySide6)** ou por **linha de comando**.
 
